@@ -1,0 +1,80 @@
+"""DuckDB schema definitions for FIFA World Cup prediction pipeline."""
+
+from __future__ import annotations
+
+import duckdb
+
+SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS teams (
+    team_id   TEXT PRIMARY KEY,
+    name      TEXT NOT NULL,
+    group_name CHAR(1),
+    fifa_rank INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS players (
+    player_id  TEXT PRIMARY KEY,
+    name       TEXT NOT NULL,
+    team_id    TEXT REFERENCES teams(team_id),
+    position   TEXT,
+    age        INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS matches (
+    match_id    TEXT PRIMARY KEY,
+    date        DATE NOT NULL,
+    kickoff_time TEXT,
+    home_team   TEXT NOT NULL,
+    away_team   TEXT NOT NULL,
+    stage       TEXT NOT NULL,
+    group_name  CHAR(1),
+    venue_id    TEXT,
+    venue_city  TEXT,
+    home_score  INTEGER,
+    away_score  INTEGER,
+    status      TEXT DEFAULT 'scheduled'
+);
+
+CREATE TABLE IF NOT EXISTS tournaments (
+    tournament_id TEXT PRIMARY KEY,
+    year          INTEGER NOT NULL,
+    host          TEXT,
+    format        TEXT
+);
+
+CREATE TABLE IF NOT EXISTS predictions (
+    prediction_id TEXT PRIMARY KEY,
+    match_id      TEXT REFERENCES matches(match_id),
+    model_name    TEXT,
+    predicted_winner TEXT,
+    confidence    FLOAT,
+    created_at    TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS simulations (
+    simulation_id TEXT PRIMARY KEY,
+    tournament_id TEXT REFERENCES tournaments(tournament_id),
+    winner_team   TEXT,
+    runs          INTEGER,
+    created_at    TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS awards (
+    award_id    TEXT PRIMARY KEY,
+    tournament_id TEXT REFERENCES tournaments(tournament_id),
+    player_id   TEXT REFERENCES players(player_id),
+    award_type  TEXT,
+    year        INTEGER
+);
+"""
+
+
+def init_schema(conn: duckdb.DuckDBPyConnection) -> None:
+    """Initialize all tables from SCHEMA_SQL."""
+    conn.execute(SCHEMA_SQL)
+
+
+if __name__ == "__main__":
+    con = duckdb.connect("wc2026.db")
+    init_schema(con)
+    print("Schema initialized.")

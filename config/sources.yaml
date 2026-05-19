@@ -1,0 +1,27 @@
+"""Configuration file for data ingestion sources."""
+
+sources:
+  fifa_official:
+    url: "https://api.fifa.com"
+    priority: 1
+    enabled: true
+
+  espn:
+    url: "https://site.api.espn.com"
+    priority: 2
+    enabled: true
+
+  transfermarkt:
+    url: "https://www.transfermarkt.com"
+    priority: 3
+    enabled: true
+
+  sofifa:
+    url: "https://sofifa.com"
+    priority: 4
+    enabled: true
+
+  understat:
+    url: "https://understat.com"
+    priority: 5
+    enabled: true

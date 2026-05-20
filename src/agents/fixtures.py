@@ -85,7 +85,6 @@ GROUP_DATES = [
 def generate_group_matches() -> list[dict]:
     """Generate all 48 group stage matches."""
     matches = []
-    match_num = 1
 
     # Each group has 6 matches across 2 match days
     # Match day 1: pairings 0,1,2 (first half of group)
@@ -101,17 +100,19 @@ def generate_group_matches() -> list[dict]:
             day_idx = match_day_base + (pair_idx // 3)
             venue = VENUES[(g_idx * 6 + pair_idx) % len(VENUES)]
             date = GROUP_DATES[day_idx]
-            matches.append({
-                "match_id": f"WC26-G{group}-{pair_idx + 1:03d}",
-                "date": date.isoformat(),
-                "kickoff_time": f"{14 + match_slot * 3:02d}:00",
-                "home_team": teams[i],
-                "away_team": teams[j],
-                "stage": "group",
-                "group_name": group,
-                "venue_id": venue[0],
-                "venue_city": venue[1],
-            })
+            matches.append(
+                {
+                    "match_id": f"WC26-G{group}-{pair_idx + 1:03d}",
+                    "date": date.isoformat(),
+                    "kickoff_time": f"{14 + match_slot * 3:02d}:00",
+                    "home_team": teams[i],
+                    "away_team": teams[j],
+                    "stage": "group",
+                    "group_name": group,
+                    "venue_id": venue[0],
+                    "venue_city": venue[1],
+                }
+            )
 
     return matches
 
@@ -119,115 +120,160 @@ def generate_group_matches() -> list[dict]:
 def generate_knockout_matches() -> list[dict]:
     """Generate knockout stage matches (R32 through Final)."""
     matches = []
-    match_num = 101  # after 100 group matches
 
     # R16 teams per group (top 2 advance per group)
     r16_teams = [
         # A/B cross: 1A vs 2B, 1B vs 2A
-        ("Canada", "Colombia"), ("Brazil", "Mexico"),
+        ("Canada", "Colombia"),
+        ("Brazil", "Mexico"),
         # C/D cross
-        ("Spain", "Netherlands"), ("Germany", "Portugal"),
+        ("Spain", "Netherlands"),
+        ("Germany", "Portugal"),
         # E/F cross
-        ("Japan", "Jamaica"), ("United States", "Saudi Arabia"),
+        ("Japan", "Jamaica"),
+        ("United States", "Saudi Arabia"),
         # G/H cross
-        ("Denmark", "Ukraine"), ("Poland", "Sweden"),
+        ("Denmark", "Ukraine"),
+        ("Poland", "Sweden"),
         # I/J cross
-        ("Morocco", "Ghana"), ("Cameroon", "Nigeria"),
+        ("Morocco", "Ghana"),
+        ("Cameroon", "Nigeria"),
         # K/L cross
-        ("Croatia", "Scotland"), ("Wales", "Switzerland"),
+        ("Croatia", "Scotland"),
+        ("Wales", "Switzerland"),
         # More cross-group
-        ("Argentina", "Ecuador"), ("Chile", "Uruguay"),
-        ("France", "Italy"), ("England", "Belgium"),
-        ("South Korea", "Costa Rica"), ("Australia", "Panama"),
-        ("Finland", "Austria"), ("Serbia", "Slovenia"),
+        ("Argentina", "Ecuador"),
+        ("Chile", "Uruguay"),
+        ("France", "Italy"),
+        ("England", "Belgium"),
+        ("South Korea", "Costa Rica"),
+        ("Australia", "Panama"),
+        ("Finland", "Austria"),
+        ("Serbia", "Slovenia"),
     ]
 
     # R32 matches (16 matches)
     r32_times = [
-        datetime.date(2026, 7, 5), datetime.date(2026, 7, 5),
-        datetime.date(2026, 7, 6), datetime.date(2026, 7, 6),
-        datetime.date(2026, 7, 6), datetime.date(2026, 7, 7),
-        datetime.date(2026, 7, 7), datetime.date(2026, 7, 7),
-        datetime.date(2026, 7, 8), datetime.date(2026, 7, 8),
-        datetime.date(2026, 7, 8), datetime.date(2026, 7, 9),
-        datetime.date(2026, 7, 9), datetime.date(2026, 7, 9),
-        datetime.date(2026, 7, 10), datetime.date(2026, 7, 10),
+        datetime.date(2026, 7, 5),
+        datetime.date(2026, 7, 5),
+        datetime.date(2026, 7, 6),
+        datetime.date(2026, 7, 6),
+        datetime.date(2026, 7, 6),
+        datetime.date(2026, 7, 7),
+        datetime.date(2026, 7, 7),
+        datetime.date(2026, 7, 7),
+        datetime.date(2026, 7, 8),
+        datetime.date(2026, 7, 8),
+        datetime.date(2026, 7, 8),
+        datetime.date(2026, 7, 9),
+        datetime.date(2026, 7, 9),
+        datetime.date(2026, 7, 9),
+        datetime.date(2026, 7, 10),
+        datetime.date(2026, 7, 10),
     ]
     for i in range(16):
         venue = VENUES[i % len(VENUES)]
-        matches.append({
-            "match_id": f"WC26-R32-{i+1:02d}",
-            "date": r32_times[i].isoformat(),
-            "kickoff_time": f"{12 + (i % 4) * 3:02d}:00",
-            "home_team": r16_teams[i][0],
-            "away_team": r16_teams[i][1],
-            "stage": "r32",
-            "group_name": None,
-            "venue_id": venue[0],
-            "venue_city": venue[1],
-        })
+        matches.append(
+            {
+                "match_id": f"WC26-R32-{i + 1:02d}",
+                "date": r32_times[i].isoformat(),
+                "kickoff_time": f"{12 + (i % 4) * 3:02d}:00",
+                "home_team": r16_teams[i][0],
+                "away_team": r16_teams[i][1],
+                "stage": "r32",
+                "group_name": None,
+                "venue_id": venue[0],
+                "venue_city": venue[1],
+            }
+        )
 
     # R16 matches (8 matches)
     r16_times = [
-        datetime.date(2026, 7, 11), datetime.date(2026, 7, 11),
-        datetime.date(2026, 7, 12), datetime.date(2026, 7, 12),
-        datetime.date(2026, 7, 12), datetime.date(2026, 7, 13),
-        datetime.date(2026, 7, 13), datetime.date(2026, 7, 13),
+        datetime.date(2026, 7, 11),
+        datetime.date(2026, 7, 11),
+        datetime.date(2026, 7, 12),
+        datetime.date(2026, 7, 12),
+        datetime.date(2026, 7, 12),
+        datetime.date(2026, 7, 13),
+        datetime.date(2026, 7, 13),
+        datetime.date(2026, 7, 13),
     ]
     r16_matchups = [
-        ("Canada", "Brazil"), ("Spain", "Germany"),
-        ("Japan", "United States"), ("Denmark", "Poland"),
-        ("Morocco", "Cameroon"), ("Croatia", "Wales"),
-        ("Argentina", "France"), ("South Korea", "Finland"),
+        ("Canada", "Brazil"),
+        ("Spain", "Germany"),
+        ("Japan", "United States"),
+        ("Denmark", "Poland"),
+        ("Morocco", "Cameroon"),
+        ("Croatia", "Wales"),
+        ("Argentina", "France"),
+        ("South Korea", "Finland"),
         # Second legs / cross bracket
-        ("Mexico", "Colombia"), ("Portugal", "Netherlands"),
-        ("Jamaica", "Saudi Arabia"), ("Sweden", "Austria"),
-        ("Ghana", "Nigeria"), ("Scotland", "Serbia"),
-        ("Chile", "Italy"), ("Australia", "Belgium"),
+        ("Mexico", "Colombia"),
+        ("Portugal", "Netherlands"),
+        ("Jamaica", "Saudi Arabia"),
+        ("Sweden", "Austria"),
+        ("Ghana", "Nigeria"),
+        ("Scotland", "Serbia"),
+        ("Chile", "Italy"),
+        ("Australia", "Belgium"),
     ]
     for i in range(8):
         venue = VENUES[(16 + i) % len(VENUES)]
-        matches.append({
-            "match_id": f"WC26-R16-{i+1:02d}",
-            "date": r16_times[i].isoformat(),
-            "kickoff_time": f"{12 + (i % 4) * 3:02d}:00",
-            "home_team": r16_matchups[i][0],
-            "away_team": r16_matchups[i][1],
-            "stage": "r16",
-            "group_name": None,
-            "venue_id": venue[0],
-            "venue_city": venue[1],
-        })
+        matches.append(
+            {
+                "match_id": f"WC26-R16-{i + 1:02d}",
+                "date": r16_times[i].isoformat(),
+                "kickoff_time": f"{12 + (i % 4) * 3:02d}:00",
+                "home_team": r16_matchups[i][0],
+                "away_team": r16_matchups[i][1],
+                "stage": "r16",
+                "group_name": None,
+                "venue_id": venue[0],
+                "venue_city": venue[1],
+            }
+        )
 
     # Quarterfinals (4 matches)
     qf_dates = [
-        datetime.date(2026, 7, 14), datetime.date(2026, 7, 14),
-        datetime.date(2026, 7, 15), datetime.date(2026, 7, 15),
+        datetime.date(2026, 7, 14),
+        datetime.date(2026, 7, 14),
+        datetime.date(2026, 7, 15),
+        datetime.date(2026, 7, 15),
     ]
     qf_matchups = [
-        ("Canada", "Spain"), ("Japan", "Denmark"),
-        ("Morocco", "Croatia"), ("Argentina", "South Korea"),
+        ("Canada", "Spain"),
+        ("Japan", "Denmark"),
+        ("Morocco", "Croatia"),
+        ("Argentina", "South Korea"),
         # Cross bracket
-        ("Brazil", "Germany"), ("United States", "Poland"),
-        ("Mexico", "Portugal"), ("Ghana", "Scotland"),
-        ("Colombia", "Netherlands"), ("Jamaica", "Sweden"),
-        ("Saudi Arabia", "Austria"), ("Nigeria", "Serbia"),
-        ("Chile", "England"), ("Australia", "Italy"),
-        ("Finland", "Belgium"), ("Cameroon", "Wales"),
+        ("Brazil", "Germany"),
+        ("United States", "Poland"),
+        ("Mexico", "Portugal"),
+        ("Ghana", "Scotland"),
+        ("Colombia", "Netherlands"),
+        ("Jamaica", "Sweden"),
+        ("Saudi Arabia", "Austria"),
+        ("Nigeria", "Serbia"),
+        ("Chile", "England"),
+        ("Australia", "Italy"),
+        ("Finland", "Belgium"),
+        ("Cameroon", "Wales"),
     ]
     for i in range(4):
         venue = VENUES[(24 + i) % len(VENUES)]
-        matches.append({
-            "match_id": f"WC26-QF-{i+1:02d}",
-            "date": qf_dates[i].isoformat(),
-            "kickoff_time": f"{12 + i * 3:02d}:00",
-            "home_team": qf_matchups[i][0],
-            "away_team": qf_matchups[i][1],
-            "stage": "qf",
-            "group_name": None,
-            "venue_id": venue[0],
-            "venue_city": venue[1],
-        })
+        matches.append(
+            {
+                "match_id": f"WC26-QF-{i + 1:02d}",
+                "date": qf_dates[i].isoformat(),
+                "kickoff_time": f"{12 + i * 3:02d}:00",
+                "home_team": qf_matchups[i][0],
+                "away_team": qf_matchups[i][1],
+                "stage": "qf",
+                "group_name": None,
+                "venue_id": venue[0],
+                "venue_city": venue[1],
+            }
+        )
 
     # Semifinals (2 matches)
     sf_dates = [datetime.date(2026, 7, 18), datetime.date(2026, 7, 19)]
@@ -240,43 +286,49 @@ def generate_knockout_matches() -> list[dict]:
     ]
     for i in range(2):
         venue = VENUES[(28 + i) % len(VENUES)]
-        matches.append({
-            "match_id": f"WC26-SF-{i+1:02d}",
-            "date": sf_dates[i].isoformat(),
-            "kickoff_time": f"{15 + i * 4:02d}:00",
-            "home_team": sf_matchups[i][0],
-            "away_team": sf_matchups[i][1],
-            "stage": "sf",
-            "group_name": None,
-            "venue_id": venue[0],
-            "venue_city": venue[1],
-        })
+        matches.append(
+            {
+                "match_id": f"WC26-SF-{i + 1:02d}",
+                "date": sf_dates[i].isoformat(),
+                "kickoff_time": f"{15 + i * 4:02d}:00",
+                "home_team": sf_matchups[i][0],
+                "away_team": sf_matchups[i][1],
+                "stage": "sf",
+                "group_name": None,
+                "venue_id": venue[0],
+                "venue_city": venue[1],
+            }
+        )
 
     # Third place match (1 match)
-    matches.append({
-        "match_id": "WC26-THIRD-1",
-        "date": datetime.date(2026, 7, 21).isoformat(),
-        "kickoff_time": "15:00",
-        "home_team": "Denmark",
-        "away_team": "South Korea",
-        "stage": "third",
-        "group_name": None,
-        "venue_id": "VEN06",
-        "venue_city": "Seattle",
-    })
+    matches.append(
+        {
+            "match_id": "WC26-THIRD-1",
+            "date": datetime.date(2026, 7, 21).isoformat(),
+            "kickoff_time": "15:00",
+            "home_team": "Denmark",
+            "away_team": "South Korea",
+            "stage": "third",
+            "group_name": None,
+            "venue_id": "VEN06",
+            "venue_city": "Seattle",
+        }
+    )
 
     # Final (1 match)
-    matches.append({
-        "match_id": "WC26-FINAL-1",
-        "date": datetime.date(2026, 7, 22).isoformat(),
-        "kickoff_time": "14:00",
-        "home_team": "Canada",
-        "away_team": "Argentina",
-        "stage": "final",
-        "group_name": None,
-        "venue_id": "VEN02",
-        "venue_city": "Los Angeles",
-    })
+    matches.append(
+        {
+            "match_id": "WC26-FINAL-1",
+            "date": datetime.date(2026, 7, 22).isoformat(),
+            "kickoff_time": "14:00",
+            "home_team": "Canada",
+            "away_team": "Argentina",
+            "stage": "final",
+            "group_name": None,
+            "venue_id": "VEN02",
+            "venue_city": "Los Angeles",
+        }
+    )
 
     return matches
 
@@ -306,20 +358,44 @@ def load_fixtures(db_path: str = "wc2026.db") -> duckdb.DuckDBPyConnection:
     # Insert group matches
     group_matches = generate_group_matches()
     for m in group_matches:
-        conn.execute("""
+        conn.execute(
+            """
             INSERT INTO fixtures (match_id, date, kickoff_time, home_team, away_team, stage, group_name, venue_id, venue_city)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """, [m["match_id"], m["date"], m["kickoff_time"], m["home_team"], m["away_team"],
-              m["stage"], m["group_name"], m["venue_id"], m["venue_city"]])
+        """,
+            [
+                m["match_id"],
+                m["date"],
+                m["kickoff_time"],
+                m["home_team"],
+                m["away_team"],
+                m["stage"],
+                m["group_name"],
+                m["venue_id"],
+                m["venue_city"],
+            ],
+        )
 
     # Insert knockout matches
     knockout_matches = generate_knockout_matches()
     for m in knockout_matches:
-        conn.execute("""
+        conn.execute(
+            """
             INSERT INTO fixtures (match_id, date, kickoff_time, home_team, away_team, stage, group_name, venue_id, venue_city)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """, [m["match_id"], m["date"], m["kickoff_time"], m["home_team"], m["away_team"],
-              m["stage"], m["group_name"], m["venue_id"], m["venue_city"]])
+        """,
+            [
+                m["match_id"],
+                m["date"],
+                m["kickoff_time"],
+                m["home_team"],
+                m["away_team"],
+                m["stage"],
+                m["group_name"],
+                m["venue_id"],
+                m["venue_city"],
+            ],
+        )
 
     return conn
 
@@ -327,7 +403,17 @@ def load_fixtures(db_path: str = "wc2026.db") -> duckdb.DuckDBPyConnection:
 def get_fixtures(conn: duckdb.DuckDBPyConnection) -> list[dict]:
     """Query all fixtures from DuckDB."""
     rows = conn.execute("SELECT * FROM fixtures ORDER BY date, match_id").fetchall()
-    cols = ["match_id", "date", "kickoff_time", "home_team", "away_team", "stage", "group_name", "venue_id", "venue_city"]
+    cols = [
+        "match_id",
+        "date",
+        "kickoff_time",
+        "home_team",
+        "away_team",
+        "stage",
+        "group_name",
+        "venue_id",
+        "venue_city",
+    ]
     return [dict(zip(cols, row)) for row in rows]
 
 

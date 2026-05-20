@@ -51,6 +51,17 @@ CREATE TABLE IF NOT EXISTS predictions (
     created_at    TIMESTAMP DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS qualification_results (
+    team_name     TEXT PRIMARY KEY,
+    confederation TEXT NOT NULL,
+    path          TEXT NOT NULL,
+    confidence    FLOAT NOT NULL,
+    qualified_rank INTEGER NOT NULL,
+    model_version TEXT NOT NULL,
+    source        TEXT NOT NULL,
+    created_at    TIMESTAMP DEFAULT NOW()
+);
+
 CREATE TABLE IF NOT EXISTS simulations (
     simulation_id TEXT PRIMARY KEY,
     tournament_id TEXT REFERENCES tournaments(tournament_id),

@@ -19,7 +19,9 @@ def test_group_sizes():
     from src.agents.fixtures import GROUP_TEAMS, GROUPS
 
     for group in GROUPS:
-        assert len(GROUP_TEAMS[group]) == 4, f"Group {group} has {len(GROUP_TEAMS[group])} teams, expected 4"
+        assert len(GROUP_TEAMS[group]) == 4, (
+            f"Group {group} has {len(GROUP_TEAMS[group])} teams, expected 4"
+        )
 
 
 def test_knockout_match_count():
@@ -27,7 +29,9 @@ def test_knockout_match_count():
     matches = generate_knockout_matches()
     # R32(16) + R16(8) + QF(4) + SF(2) + third(1) + final(1) = 32
     expected_knockout = 32
-    assert len(matches) == expected_knockout, f"Expected {expected_knockout} knockout matches, got {len(matches)}"
+    assert len(matches) == expected_knockout, (
+        f"Expected {expected_knockout} knockout matches, got {len(matches)}"
+    )
 
 
 def test_total_match_count():

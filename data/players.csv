@@ -1,0 +1,13 @@
+player_id,name,team,position,age,caps,goals,assists,fifa_rating,source
+arg-messi,Lionel Messi,Argentina,Forward,38,190,112,58,88,scaffold_csv
+arg-alvarez,Julian Alvarez,Argentina,Forward,26,45,18,9,84,scaffold_csv
+bra-vinicius,Vinicius Junior,Brazil,Forward,25,40,7,12,89,scaffold_csv
+bra-rodrygo,Rodrygo,Brazil,Forward,25,34,8,8,86,scaffold_csv
+fra-mbappe,Kylian Mbappe,France,Forward,27,88,49,30,91,scaffold_csv
+fra-griezmann,Antoine Griezmann,France,Midfielder,35,137,44,38,85,scaffold_csv
+eng-kane,Harry Kane,England,Forward,32,105,69,19,90,scaffold_csv
+eng-bellingham,Jude Bellingham,England,Midfielder,22,45,6,8,90,scaffold_csv
+usa-pulisic,Christian Pulisic,United States,Forward,27,78,32,18,83,scaffold_csv
+usa-reyna,Giovanni Reyna,United States,Midfielder,23,34,8,5,78,scaffold_csv
+esp-pedri,Pedri,Spain,Midfielder,23,32,2,6,86,scaffold_csv
+esp-morata,Alvaro Morata,Spain,Forward,33,83,36,7,82,scaffold_csv

@@ -86,6 +86,31 @@ CREATE TABLE IF NOT EXISTS team_metrics (
     created_at      TIMESTAMP DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS player_profiles (
+    player_id      TEXT PRIMARY KEY,
+    player_name    TEXT NOT NULL,
+    team_name      TEXT NOT NULL REFERENCES team_profiles(team_name),
+    position       TEXT NOT NULL,
+    age            INTEGER NOT NULL,
+    is_rising_star BOOLEAN NOT NULL,
+    is_key_player  BOOLEAN NOT NULL,
+    model_version  TEXT NOT NULL,
+    created_at     TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS player_stats (
+    player_id        TEXT PRIMARY KEY REFERENCES player_profiles(player_id),
+    goals            INTEGER NOT NULL,
+    assists          INTEGER NOT NULL,
+    minutes_played   INTEGER NOT NULL,
+    pass_completion  FLOAT NOT NULL,
+    tackles          INTEGER NOT NULL,
+    saves            INTEGER NOT NULL,
+    composite_rating FLOAT NOT NULL,
+    model_version    TEXT NOT NULL,
+    created_at       TIMESTAMP DEFAULT NOW()
+);
+
 CREATE TABLE IF NOT EXISTS head_to_head_records (
     team_a       TEXT NOT NULL,
     team_b       TEXT NOT NULL,

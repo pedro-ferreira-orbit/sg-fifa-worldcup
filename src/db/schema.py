@@ -62,6 +62,42 @@ CREATE TABLE IF NOT EXISTS qualification_results (
     created_at    TIMESTAMP DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS team_profiles (
+    team_name     TEXT PRIMARY KEY,
+    confederation TEXT NOT NULL,
+    fifa_rank     INTEGER NOT NULL,
+    elo_rating    INTEGER NOT NULL,
+    tactical_style TEXT NOT NULL,
+    squad_profile TEXT NOT NULL,
+    is_host       BOOLEAN NOT NULL,
+    model_version TEXT NOT NULL,
+    created_at    TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS team_metrics (
+    team_name        TEXT PRIMARY KEY REFERENCES team_profiles(team_name),
+    attack_rating   FLOAT NOT NULL,
+    defense_rating  FLOAT NOT NULL,
+    midfield_control FLOAT NOT NULL,
+    set_piece_threat FLOAT NOT NULL,
+    form_rating     FLOAT NOT NULL,
+    overall_strength FLOAT NOT NULL,
+    model_version   TEXT NOT NULL,
+    created_at      TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS head_to_head_records (
+    team_a       TEXT NOT NULL,
+    team_b       TEXT NOT NULL,
+    matches      INTEGER NOT NULL,
+    team_a_wins  INTEGER NOT NULL,
+    draws        INTEGER NOT NULL,
+    team_b_wins  INTEGER NOT NULL,
+    goals_a      INTEGER NOT NULL,
+    goals_b      INTEGER NOT NULL,
+    PRIMARY KEY (team_a, team_b)
+);
+
 CREATE TABLE IF NOT EXISTS simulations (
     simulation_id TEXT PRIMARY KEY,
     tournament_id TEXT REFERENCES tournaments(tournament_id),

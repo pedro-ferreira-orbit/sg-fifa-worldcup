@@ -51,6 +51,25 @@ CREATE TABLE IF NOT EXISTS predictions (
     created_at    TIMESTAMP DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS match_predictions (
+    prediction_id TEXT PRIMARY KEY,
+    match_id TEXT NOT NULL,
+    home_team TEXT NOT NULL,
+    away_team TEXT NOT NULL,
+    stage TEXT NOT NULL,
+    group_name CHAR(1),
+    home_expected_goals DOUBLE NOT NULL,
+    away_expected_goals DOUBLE NOT NULL,
+    home_win_probability DOUBLE NOT NULL,
+    draw_probability DOUBLE NOT NULL,
+    away_win_probability DOUBLE NOT NULL,
+    home_advancement_probability DOUBLE NOT NULL,
+    away_advancement_probability DOUBLE NOT NULL,
+    simulations INTEGER NOT NULL,
+    model_version TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
 CREATE TABLE IF NOT EXISTS qualification_results (
     team_name     TEXT PRIMARY KEY,
     confederation TEXT NOT NULL,
